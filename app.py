@@ -352,11 +352,11 @@ elif page == "Prediksi":
                     self.last_annotated = annotated
                 return av.VideoFrame.from_ndarray(annotated, format="bgr24")
 
-        # Tombol Start/Stop bawaan komponen ini yang dipakai sepenuhnya —
-        # tidak ada tombol tambahan dari kita.
+        # UNTUK CLOUD TAMBAH INIIIIIIIII!!!!!!
         ctx = webrtc_streamer(
             key="sibi-webcam",
             mode=WebRtcMode.SENDRECV,
+            rtc_configuration={"iceServers": get_ice_servers()},  # ← TAMBAHKAN BARIS INI
             video_processor_factory=HandBufferProcessor,
             media_stream_constraints={"video": True, "audio": False},
             async_processing=True,
