@@ -1,0 +1,52 @@
+{
+  "classes": [
+    "AIDS",
+    "Buah Zakar",
+    "Dubur",
+    "Ereksi",
+    "Gairah",
+    "Gonorrhoeae",
+    "HIV",
+    "Hamil",
+    "Hormon",
+    "IMS",
+    "IUD",
+    "Impoten",
+    "Penis",
+    "Rahim",
+    "Seks",
+    "Selaput Dara",
+    "Vagina"
+  ],
+  "seq_len": 30,
+  "n_coord": 84,
+  "min_frames": 30,
+  "model_cfg": {
+    "kd": 74,
+    "lr": 0.001,
+    "layers": 1,
+    "rate": 0.0
+  },
+  "transformer_cfg": {
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "epsilon": 1e-08,
+    "loss": "categorical_crossentropy",
+    "batch_size": 32,
+    "max_epochs": 200,
+    "scheduler_T0": 10,
+    "scheduler_eta_min": 0.0,
+    "early_stop_patience": 15,
+    "num_heads": 2
+  },
+  "noise_std": 0.005,
+  "n_augment": 2,
+  "n_epochs": 60,
+  "epoch_source": "FALLBACK (CSV CV tidak ditemukan) - sebaiknya diganti",
+  "seeds": [
+    42
+  ],
+  "n_sequences": 1020,
+  "n_subjects": 30,
+  "pipeline": "landmark tangan 2D (x,y; 21 landmark x 2 tangan; [kanan|kiri]; hilang = 0) -> split depan/samping (lembah energi 40-60%) -> trim idle (ambang 0.15, smooth 5, padding 3) -> resample 30 frame -> B0 per sekuens"
+}
