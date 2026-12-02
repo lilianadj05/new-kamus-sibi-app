@@ -129,16 +129,10 @@ def inject_global_css():
     """, unsafe_allow_html=True)
 
 
-def render_topbar(page_title: str, breadcrumb: str):
-    now = datetime.datetime.now()
-    hari_map = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
-    hari = hari_map[now.weekday()]
-    tanggal = now.strftime(f"{hari}, %d %B %Y")
-    jam = now.strftime("%H:%M:%S")
+def render_topbar(page_title: str):
     st.markdown(f"""
         <div class="sibi-topbar">
             <div class="title">📖 {page_title}</div>
-            <div class="meta">{breadcrumb} &nbsp;|&nbsp; 🗓️ {tanggal} &nbsp; 🕒 {jam}</div>
         </div>
     """, unsafe_allow_html=True)
 
