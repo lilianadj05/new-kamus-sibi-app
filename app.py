@@ -41,7 +41,7 @@ try:
 except ImportError:
     Client = None
 
-DEBUG_ICE = False   # True -> tampilkan daftar server ICE di halaman Webcam (untuk debug)
+DEBUG_ICE = True   # True -> tampilkan daftar server ICE di halaman Webcam (untuk debug)
 FALLBACK_ICE = [{"urls": ["stun:stun.l.google.com:19302"]}]
 
 
@@ -377,13 +377,13 @@ elif page == "Prediksi":
             async_processing=True,
         )
 
-        st.write("TES: tanpa prosesor")
-        webrtc_streamer(
-            key="tes-polos",
-            mode=WebRtcMode.SENDRECV,
-            rtc_configuration={"iceServers": ice_servers},
-            media_stream_constraints={"video": True, "audio": False},
-        )
+        # st.write("TES: tanpa prosesor")
+        # webrtc_streamer(
+        #     key="tes-polos",
+        #     mode=WebRtcMode.SENDRECV,
+        #     rtc_configuration={"iceServers": ice_servers},
+        #     media_stream_constraints={"video": True, "audio": False},
+        # )
 
         was_playing = st.session_state.cam_was_playing
         now_playing = ctx.state.playing
