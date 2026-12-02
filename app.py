@@ -58,6 +58,12 @@ def get_ice_servers():
     
     return ice_servers
 
+st.set_page_config(
+    page_title="Kamus SIBI - Prediksi Isyarat",
+    page_icon="🖐️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 inject_global_css()
 
 MODE = MODE_SATU   # seluruh klip dianggap satu gerakan isyarat
