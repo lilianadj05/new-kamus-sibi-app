@@ -366,7 +366,7 @@ elif page == "Prediksi":
             video_processor_factory=HandBufferProcessor,
             media_stream_constraints={"video": True, "audio": False},
             video_html_attrs={
-                "style": {"width": "100%", "max-width": "480px", "margin": "0"},
+                "style": {"width": "100%", "max-width": "600px", "margin": "0"},
                 "controls": False,
                 "autoPlay": True,
             },
