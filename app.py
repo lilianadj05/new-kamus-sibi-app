@@ -34,6 +34,9 @@ from utils.ui import inject_global_css, render_topbar, section_header
 # ════════════════════════════════════════════════════════════════
 # CLOUD: ICE/TURN server (Twilio) untuk WebRTC
 # ════════════════════════════════════════════════════════════════
+import importlib.metadata as md
+st.caption({p: md.version(p) for p in ["aiortc", "aioice", "av", "streamlit-webrtc"]})
+
 import logging
 for name in ("streamlit_webrtc", "aiortc", "aioice"):
     logging.getLogger(name).setLevel(logging.DEBUG)
