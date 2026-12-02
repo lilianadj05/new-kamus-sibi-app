@@ -90,7 +90,7 @@ def get_class_names(weights_dir):
     return list(CLASS_NAMES)
 
 
-@st.cache_resource(show_spinner="Memuat model M4...")
+@st.cache_resource(show_spinner="Memuat model...")
 def load_ensemble(weight_files):
     """Bangun arsitektur sekali per file bobot lalu muat bobotnya. Return list model Keras."""
     models = []
