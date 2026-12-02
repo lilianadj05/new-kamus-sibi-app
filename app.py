@@ -377,6 +377,14 @@ elif page == "Prediksi":
             async_processing=True,
         )
 
+        st.write("TES: tanpa prosesor")
+        webrtc_streamer(
+            key="tes-polos",
+            mode=WebRtcMode.SENDRECV,
+            rtc_configuration={"iceServers": ice_servers},
+            media_stream_constraints={"video": True, "audio": False},
+        )
+
         was_playing = st.session_state.cam_was_playing
         now_playing = ctx.state.playing
 
