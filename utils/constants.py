@@ -47,7 +47,7 @@ OOD_AGREEMENT_THRESHOLD = 0.60    # proporsi model yang sepakat (hanya bila > 1 
 # ── Info untuk halaman Home / Tentang Model ───────────────────────
 # Angka performa model = hasil cross-validation per subjek (NEW_model_final: 5 fold x 3 seed).
 MODEL_INFO = {
-    "arsitektur": "Transformer Encoder-Only (1 blok)",
+    "arsitektur": "Transformer Encoder-Only",
     "seq_len": SEQ_LEN,
     "feature_dim": N_COORD,
     "jumlah_kelas": NUM_CLASSES,
@@ -62,3 +62,26 @@ MODEL_INFO = {
 
 # Tiga kelas yang saling tertukar (F1-3)
 KATA_SULIT = ["Buah Zakar", "Ereksi", "Penis"]
+
+# ── Link panduan per kosakata (halaman Home) ──────────────────────
+# Isi URL panduan tiap kata. Kunci HARUS sama persis dengan nama kelas di CLASS_NAMES.
+# Kosakata dengan URL kosong ("") ditampilkan sebagai teks biasa (tidak bisa diklik).
+PANDUAN_LINKS = {
+    "AIDS": "https://drive.google.com/file/d/1QiMN7umyOUz8JajpatRibJxsyFYFkdsm/view?usp=sharing",
+    "Buah Zakar": "https://drive.google.com/file/d/1hgjxOrsyEQC-v3RLWFIyTWNP1JK-A6xk/view?usp=sharing",
+    "Dubur": "https://drive.google.com/file/d/146rqBdMcQVfDhcbS2cMoxTmU8CQ7BRoE/view?usp=drive_link",
+    "Ereksi": "https://drive.google.com/file/d/1dBJ9Ss1RwaP3ikBByb7UzI4GxbepOLkX/view?usp=drive_link",
+    "Gairah": "https://drive.google.com/file/d/1CcDUR8TR9awrbMx0WBWYgsLSKsSgbwyu/view?usp=drive_link",
+    "Gonorrhoeae": "https://drive.google.com/file/d/1BVSdbpyptucojnqUtmp68s4HeXhTdmgW/view?usp=drive_link",
+    "HIV": "https://drive.google.com/file/d/110t0cgtZvNYtgIReZAZM67pcP1B2AsAi/view?usp=drive_link",
+    "Hamil": "https://drive.google.com/file/d/1Qr7vchagXPzA59lQ8wTXyGdBo21z1UoK/view?usp=drive_link",
+    "Hormon": "https://drive.google.com/file/d/1CqaWHcDJDB0o4rgvOb8LTX7XiB9BPHxn/view?usp=drive_link",
+    "IMS": "https://drive.google.com/file/d/1wmat3CHDkXAQUIAc2cM9jU3NS5yNil0_/view?usp=drive_link",
+    "IUD": "https://drive.google.com/file/d/1zAA8obt7BCjhrZRHQb_LhV1DuOepyQEg/view?usp=drive_link",
+    "Impoten": "https://drive.google.com/file/d/1e9X4PpZ3hAQpRulVKPiWE0hwOUyHHfn7/view?usp=drive_link",
+    "Penis": "https://drive.google.com/file/d/1Cex-Jt4Deau-J0QtnvM4fM0knvYGCyaG/view?usp=drive_link",
+    "Rahim": "https://drive.google.com/file/d/1W14tBC8xDf3lAjNmAmOCkvavN3zuQ5Gc/view?usp=drive_link",
+    "Seks": "https://drive.google.com/file/d/1Cv2xAMxgs1PriL60Gdi667wDW3OQ6u1J/view?usp=drive_link",
+    "Selaput Dara": "https://drive.google.com/file/d/12l9hqSUeFwgwUhaf7DtUtBpXz4ShKgoY/view?usp=drive_link",
+    "Vagina": "https://drive.google.com/file/d/1q22lfj7DnFM2aL0W9dFY4G_vinjHaoh6/view?usp=drive_link",
+}
