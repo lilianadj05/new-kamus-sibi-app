@@ -31,19 +31,14 @@ from utils.model_utils import (
 )
 from utils.ui import inject_global_css, render_topbar, section_header
 
-# ════════════════════════════════════════════════════════════════
-# CLOUD: ICE/TURN server (Twilio) untuk WebRTC
-# ════════════════════════════════════════════════════════════════
+# CLOUD TAMBAHIN INIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 import logging
-for name in ("streamlit_webrtc", "aiortc", "aioice"):
-    logging.getLogger(name).setLevel(logging.DEBUG)
 
 try:
     from twilio.rest import Client
 except ImportError:
     Client = None
 
-DEBUG_ICE = True   # True -> tampilkan daftar server ICE di halaman Webcam (untuk debug)
 FALLBACK_ICE = [{"urls": ["stun:stun.l.google.com:19302"]}]
 
 
@@ -362,13 +357,8 @@ elif page == "Prediksi":
                 return av.VideoFrame.from_ndarray(annotated, format="bgr24")
 
         ice_servers = get_ice_servers()
-        if DEBUG_ICE:
-            st.caption(f"ICE: {[srv['urls'] for srv in ice_servers]}")
 
-        import importlib.metadata as md
-        st.caption({p: md.version(p) for p in ["aiortc", "aioice", "av", "streamlit-webrtc"]})
-
-
+        # CLOUD TAMBAHIN INIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
         ctx = webrtc_streamer(
             key="sibi-webcam",
             mode=WebRtcMode.SENDRECV,
@@ -382,16 +372,6 @@ elif page == "Prediksi":
             },
             async_processing=True,
         )
-        if DEBUG_ICE:
-            st.caption(f"state: playing={ctx.state.playing}, signalling={ctx.state.signalling}")
-
-        # st.write("TES: tanpa prosesor")
-        # webrtc_streamer(
-        #     key="tes-polos",
-        #     mode=WebRtcMode.SENDRECV,
-        #     rtc_configuration={"iceServers": ice_servers},
-        #     media_stream_constraints={"video": True, "audio": False},
-        # )
 
         was_playing = st.session_state.cam_was_playing
         now_playing = ctx.state.playing
