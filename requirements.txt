@@ -10,3 +10,5 @@ opencv-python-headless==4.10.0.84
 numpy==1.26.4
 pyarrow>=14,<18
 twilio
+pyopenssl==24.2.1
+cryptography==43.0.3
