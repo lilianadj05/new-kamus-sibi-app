@@ -18,7 +18,7 @@ from streamlit_option_menu import option_menu
 from streamlit_webrtc import webrtc_streamer, WebRtcMode
 
 from utils.constants import (
-    MODEL_INFO, WEIGHTS_DIR, KATA_SULIT,
+    MODEL_INFO, WEIGHTS_DIR,
     WEBCAM_BUFFER_SECONDS, WEBCAM_APPROX_FPS,
     MIN_HAND_DETECTION_RATIO, PANDUAN_LINKS,
 )
@@ -29,34 +29,51 @@ from utils.preprocessing import (
 from utils.model_utils import (
     discover_weight_files, get_class_names, load_ensemble, predict_segments,
 )
-from utils.ui import inject_global_css, render_topbar, section_header, ACCENT_BLUE
+from utils.ui import inject_global_css, render_topbar, section_header
 
-# UNTUK CLOUD TAMBAH INIIIIIIIII!!!!!!
-from twilio.rest import Client
+# ════════════════════════════════════════════════════════════════
+# CLOUD: ICE/TURN server (Twilio) untuk WebRTC
+# ════════════════════════════════════════════════════════════════
+import logging
 
-@st.cache_data(ttl=3000)
-def get_ice_servers():
-    """Generate TURN credentials dari Twilio."""
-    try:
-        account_sid = st.secrets["TWILIO_ACCOUNT_SID"]
-        api_key = st.secrets["TWILIO_API_KEY"]
-        api_secret = st.secrets["TWILIO_API_SECRET"]
-    except KeyError as e:
-        st.error(f"Kredensial Twilio belum di-set: {e}")
-        return [{"urls": ["stun:stun.l.google.com:19302"]}]
-    
-    client = Client(api_key, api_secret, account_sid)
+try:
+    from twilio.rest import Client
+except ImportError:
+    Client = None
+
+DEBUG_ICE = False   # True -> tampilkan daftar server ICE di halaman Webcam (untuk debug)
+FALLBACK_ICE = [{"urls": ["stun:stun.l.google.com:19302"]}]
+
+
+@st.cache_data(ttl=3000, show_spinner=False)
+def _fetch_twilio_ice():
+    """Ambil kredensial TURN dari Twilio. Exception tidak di-cache."""
+    client = Client(
+        st.secrets["TWILIO_API_KEY"],
+        st.secrets["TWILIO_API_SECRET"],
+        st.secrets["TWILIO_ACCOUNT_SID"],
+    )
     token = client.tokens.create(ttl=3600)
-    
-    ice_servers = []
+    out = []
     for server in token.ice_servers:
         entry = {"urls": server["urls"]}
         if "username" in server:
             entry["username"] = server["username"]
             entry["credential"] = server["credential"]
-        ice_servers.append(entry)
-    
-    return ice_servers
+        out.append(entry)
+    return out
+
+
+def get_ice_servers():
+    if Client is None:
+        logging.warning("Paket twilio tidak terpasang, memakai STUN saja")
+        return FALLBACK_ICE
+    try:
+        return _fetch_twilio_ice()
+    except Exception:
+        logging.exception("Gagal mengambil TURN dari Twilio, memakai STUN saja")
+        return FALLBACK_ICE
+
 
 st.set_page_config(
     page_title="Kamus SIBI - Prediksi Isyarat",
@@ -342,15 +359,18 @@ elif page == "Prediksi":
                     self.last_annotated = annotated
                 return av.VideoFrame.from_ndarray(annotated, format="bgr24")
 
-        # UNTUK CLOUD TAMBAH INIIIIIIIII!!!!!!
+        ice_servers = get_ice_servers()
+        if DEBUG_ICE:
+            st.caption(f"ICE: {[srv['urls'] for srv in ice_servers]}")
+
         ctx = webrtc_streamer(
             key="sibi-webcam",
             mode=WebRtcMode.SENDRECV,
-            rtc_configuration={"iceServers": get_ice_servers()},  # ← TAMBAHKAN BARIS INI
+            rtc_configuration={"iceServers": ice_servers},
             video_processor_factory=HandBufferProcessor,
             media_stream_constraints={"video": True, "audio": False},
             video_html_attrs={
-                "style": {"width": "100%", "max-width": "550px", "margin": "0"},
+                "style": {"width": "100%", "max-width": "480px", "margin": "0"},
                 "controls": False,
                 "autoPlay": True,
             },
@@ -402,6 +422,6 @@ elif page == "Prediksi":
             render_result(res, mode_label_frames="Frame di buffer")
 
         st.caption(
-            "Catatan: koneksi webcam menggunakan WebRTC dan server STUN publik. "
+            "Catatan: koneksi webcam menggunakan WebRTC dengan server TURN. "
             "Jika koneksi kamera gagal, gunakan mode Upload Video sebagai alternatif."
         )
