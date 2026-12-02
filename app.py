@@ -32,34 +32,31 @@ from utils.model_utils import (
 from utils.ui import inject_global_css, render_topbar, section_header, ACCENT_BLUE
 
 # UNTUK CLOUD TAMBAH INIIIIIIIII!!!!!!
-try:
-    from twilio.rest import Client
-except ImportError:
-    Client = None
+from twilio.rest import Client
 
-FALLBACK_ICE = [{"urls": ["stun:stun.l.google.com:19302"]}]
-
-@st.cache_data(ttl=3000, show_spinner=False)
-def _fetch_twilio_ice():
-    client = Client(st.secrets["TWILIO_API_KEY"], st.secrets["TWILIO_API_SECRET"],
-                    st.secrets["TWILIO_ACCOUNT_SID"])
-    token = client.tokens.create(ttl=3600)
-    out = []
-    for s in token.ice_servers:
-        entry = {"urls": s["urls"]}
-        if "username" in s:
-            entry["username"] = s["username"]
-            entry["credential"] = s["credential"]
-        out.append(entry)
-    return out
-
+@st.cache_data(ttl=3000)
 def get_ice_servers():
-    if Client is None:
-        return FALLBACK_ICE
+    """Generate TURN credentials dari Twilio."""
     try:
-        return _fetch_twilio_ice()
-    except Exception:
-        return FALLBACK_ICE   # lokal / kredensial belum diisi / Twilio gagal
+        account_sid = st.secrets["TWILIO_ACCOUNT_SID"]
+        api_key = st.secrets["TWILIO_API_KEY"]
+        api_secret = st.secrets["TWILIO_API_SECRET"]
+    except KeyError as e:
+        st.error(f"Kredensial Twilio belum di-set: {e}")
+        return [{"urls": ["stun:stun.l.google.com:19302"]}]
+    
+    client = Client(api_key, api_secret, account_sid)
+    token = client.tokens.create(ttl=3600)
+    
+    ice_servers = []
+    for server in token.ice_servers:
+        entry = {"urls": server["urls"]}
+        if "username" in server:
+            entry["username"] = server["username"]
+            entry["credential"] = server["credential"]
+        ice_servers.append(entry)
+    
+    return ice_servers
 
 st.set_page_config(
     page_title="Kamus SIBI - Prediksi Isyarat",
