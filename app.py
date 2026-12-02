@@ -58,12 +58,6 @@ def get_ice_servers():
     
     return ice_servers
 
-st.set_page_config(
-    page_title="Kamus SIBI - Prediksi Isyarat",
-    page_icon="🖐️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
 inject_global_css()
 
 MODE = MODE_SATU   # seluruh klip dianggap satu gerakan isyarat
@@ -163,7 +157,7 @@ def render_result(res, mode_label_frames="Frame"):
 # SIDEBAR NAVIGASI
 # ════════════════════════════════════════════════════════════════
 with st.sidebar:
-    st.markdown('<div class="sibi-sidebar-title">🤟 Kamus SIBI</div>', unsafe_allow_html=True)
+    # st.markdown('<div class="sibi-sidebar-title">🤟 Kamus SIBI</div>', unsafe_allow_html=True)
     page = option_menu(
         menu_title=None,
         options=["Home", "Petunjuk", "Prediksi"],
@@ -190,7 +184,7 @@ if page == "Home":
     render_topbar("Home")
     st.markdown("""
         <div class="sibi-card">
-        <h3 style="margin-top:0;">Selamat datang di Kamus SIBI — Prediksi Isyarat</h3>
+        <h3 style="margin-top:0;">Selamat datang di Sistem Deteksi SIBI</h3>
         <p>Aplikasi ini mengenali kosakata bahasa isyarat SIBI (Sistem Isyarat Bahasa Indonesia) bertema SRHR (Sexual and Reproductive Health and Rights) 
         dari gerakan tangan menggunakan model Transformer Encoder-only yang dilatih pada koordinat 2D kedua tangan hasil ekstraksi Mediapipe Hands.
         Aplikasi mendukung dua mode input: unggah video dan webcam langsung.</p>
@@ -349,6 +343,11 @@ elif page == "Prediksi":
             rtc_configuration={"iceServers": get_ice_servers()},  # ← TAMBAHKAN BARIS INI
             video_processor_factory=HandBufferProcessor,
             media_stream_constraints={"video": True, "audio": False},
+            video_html_attrs={
+                "style": {"width": "150%", "max-width": "480px", "margin": "0"},
+                "controls": False,
+                "autoPlay": True,
+            },
             async_processing=True,
         )
 
